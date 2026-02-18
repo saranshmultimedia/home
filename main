@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saransh Multimedia · Book Your Seat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #1e3c72;    /* deep navy */
+            --secondary: #2a5298;  /* royal blue */
+            --accent: #f4c542;     /* warm gold */
+            --light: #f8faff;
+            --gray: #6c757d;
+            --dark: #212529;
+            --shadow: 0 12px 28px rgba(0,0,0,0.08);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            background: #ffffff;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ----- HEADER (sticky, minimal) ----- */
+        header {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 0;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-img {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            background: white;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--gray);
+            letter-spacing: 0.5px;
+        }
+
+        /* ----- HERO (with profile + big message) ----- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 140px 0 90px;
+            margin-top: 70px;
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+        }
+
+        .hero-logo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            border: 4px solid rgba(255,255,255,0.25);
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            background: white;
+        }
+
+        .hero-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 16px 42px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 12px 20px -8px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.3);
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: #ffd966;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -8px #0000004d;
+        }
+
+        /* ----- FLOATING CONTACT (right side) ----- */
+        .floating-contact {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background: var(--accent);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 2rem;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+            transition: 0.2s;
+            z-index: 999;
+            text-decoration: none;
+            border: 3px solid white;
+        }
+
+        .floating-contact:hover {
+            background: #e0a800;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 110px;
+            right: 35px;
+            background: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+            border: 2px solid white;
+            z-index: 998;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ----- SOCIAL 3D GLAZE ICONS (circular) ----- */
+        .social-glaze {
+            background: white;
+            padding: 45px 0 25px;
+            text-align: center;
+        }
+
+        .social-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .social-sub {
+            color: var(--gray);
+            margin-bottom: 35px;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            font-size: 2.2rem;
+            color: white;
+            box-shadow: 0 15px 25px -5px rgba(0,0,0,0.2),
+                        inset 0 -3px 0 rgba(0,0,0,0.1),
+                        inset 0 3px 8px rgba(255,255,255,0.6);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -30%;
+            width: 180%;
+            height: 180%;
+            background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .social-btn:hover::before {
+            opacity: 0.5;
+            transform: scale(1.2);
+        }
+
+        .social-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 22px 30px -6px black;
+        }
+
+        .social-btn.facebook { background: #1877f2; }
+        .social-btn.youtube { background: #ff0000; }
+        .social-btn.whatsapp { background: #25d366; }
+        .social-btn.telegram { background: #0088cc; }
+        .social-btn.instagram { background: radial-gradient(circle at 30% 30%, #fdf497, #fd5949, #d6249f, #285AEB); }
+        .social-btn.gmail { background: #ea4335; }
+
+        /* about, director, customers, services – unified */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: var(--accent);
+            margin: 15px auto 0;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* about */
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .since-badge {
+            background: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: var(--dark);
+            gap: 8px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.4s;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* director */
+        .director-wrap {
+            background: linear-gradient(145deg, #0b2b4a, #1b3a62);
+            border-radius: 30px;
+            padding: 50px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .director-flex {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .director-img {
+            flex: 0 0 320px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 5px solid var(--accent);
+            box-shadow: 0 25px 35px -10px black;
+        }
+
+        .director-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .director-info .director-badge {
+            background: var(--accent);
+            color: var(--dark);
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .director-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .director-info h4 {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .trust-note {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 20px;
+            border-left: 5px solid var(--accent);
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        /* customers */
+        .customers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 30px;
+        }
+
+        .customer-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .customer-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 30px -8px var(--primary);
+        }
+
+        .customer-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .customer-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .customer-info {
+            padding: 25px;
+        }
+
+        .customer-info h3 {
+            color: var(--primary);
+        }
+
+        .customer-type {
+            color: var(--accent);
+            font-weight: 600;
+            margin: 8px 0 12px;
+        }
+
+        .review {
+            font-style: italic;
+            color: #555;
+            margin: 15px 0;
+        }
+
+        .stars {
+            color: #f5b342;
+            letter-spacing: 2px;
+        }
+
+        /* services collapsible */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .service-header {
+            background: var(--primary);
+            color: white;
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .service-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .service-icon {
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .service-card.active .service-icon {
+            transform: rotate(180deg);
+        }
+
+        .service-img {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 0 22px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .service-card.active .service-content {
+            max-height: 300px;
+            padding: 22px;
+        }
+
+        /* footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 45px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            padding-left: 6px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .contact-item i {
+            color: var(--accent);
+            width: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+        }
+
+        .footer-logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .footer-logo-text h3 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .footer-logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* animations & helpers */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 800px) {
+            .about-content, .director-flex { flex-direction: column; }
+            .hero h2 { font-size: 2.2rem; }
+            .social-btn { width: 65px; height: 65px; font-size: 1.8rem; }
+            .floating-contact { width: 55px; height: 55px; font-size: 1.5rem; right: 20px; }
+            .back-to-top { right: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <div class="logo-img">
+                    <img src="https://lh3.googleusercontent.com/a/ACg8ocLItwbMZluln3EFD-mY6CZVlks_Bv6UoSs-kgq12KUD-EUHSq3y=s360-c-no" alt="Saransh Multimedia">
+                </div>
+                <div class="logo-text">
+                    <h1>Saransh <span>Multimedia</span></h1>
+                    <p>& Publication</p>
+                </div>
+            </a>
+            <!-- intentionally no nav -->
+        </div>
+    </header>
+
+    <!-- hero with logo + booking CTA -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-logo">
+                <img src="https://lh3.googleusercontent.com/a/ACg8ocLItwbMZluln3EFD-mY6CZVlks_Bv6UoSs-kgq12KUD-EUHSq3y=s360-c-no" alt="hero logo">
+            </div>
+            <h2>Hello Writers and Poets!</h2>
+            <p>Creative multimedia & publication studio — since 2020. We turn your vision into timeless creations.</p>
+            <!-- updated button text + link -->
+            <a href="https://www.saranshmultimedia.co.in/bookyourseat" class="cta-button" target="_blank">Book Your Seat for the upcoming Poetic Event in Patna</a>
+        </div>
+    </section>
+
+    <!-- social 3D glaze icons (circular) -->
+    <section class="social-glaze">
+        <div class="container">
+            <h3 class="social-title">Connect in style</h3>
+            <p class="social-sub">Join our creative community</p>
+            <div class="social-buttons">
+                <a href="https://www.facebook.com/SaranshMultimedia/" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.youtube.com/@sfilmsindia/" target="_blank" class="social-btn youtube"><i class="fab fa-youtube"></i></a>
+                <a href="https://whatsapp.com/channel/0029VaO0sid4inor77cddt2B" target="_blank" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/saranshmultimedia" target="_blank" class="social-btn telegram"><i class="fab fa-telegram-plane"></i></a>
+                <a href="https://www.instagram.com/saranshmultimedia/" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:saranshmultimedia@gmail.com" class="social-btn gmail"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- about -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>About Us</h2>
+                <p>Saransh Multimedia & Publication started with a simple idea: bring stories to life.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-up">
+                    <h3>Creativity · Technology · Heart</h3>
+                    <p>We are a team of designers, writers, and technologists who believe every project tells a story. From e-book composition to complete web development, we infuse passion into every pixel.</p>
+                    <p>Based in Patna, we serve clients across India with a personal touch and professional excellence.</p>
+                    <div class="since-badge"><i class="fas fa-calendar-check"></i> Since 2020</div>
+                </div>
+                <div class="about-image fade-up">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format" alt="team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- project director -->
+    <section class="director">
+        <div class="container">
+            <div class="director-wrap fade-up">
+                <div class="director-flex">
+                    <div class="director-img">
+                        <img src="https://scontent.fpat2-7.fna.fbcdn.net/v/t39.30808-6/603765167_2823429628000805_7108894601568546669_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=izWxgfTFLEQQ7kNvwGw8vRM&_nc_oc=AdmNR9eoIdIcbjADizzrI6IMa6Z2_AQyT3ZDjM6D9GDonLV7ka8Oi0mblulfNYpR7wXqby1lr8wSgNsSpPMTMSmf&_nc_zt=23&_nc_ht=scontent.fpat2-7.fna&_nc_gid=IqnafjNpFYLSiwNUYHwMzg&oh=00_AftRY1u-dm16aLdkbfVuktBu6cb5V2iOboPybI3AGDHwjg&oe=69920022" alt="Director">
+                    </div>
+                    <div class="director-info">
+                        <span class="director-badge">✧ PROJECT DIRECTOR ✧</span>
+                        <h3>Vishwa Janchetna Trust Bharat</h3>
+                        <h4>Leading with vision & integrity</h4>
+                        <p>Our Project Director brings two decades of experience in community building, digital media, and creative direction. Under his guidance, Saransh Multimedia has become a trusted name for NGOs, educational institutions, and artists.</p>
+                        <div class="trust-note">
+                            <i class="fas fa-quote-left" style="color: var(--accent);"></i> 
+                            “We don’t just deliver projects — we build lasting relationships.”
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- happy customers -->
+    <section class="customers" id="customers">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>Happy Customers</h2>
+                <p>Trusted by organizations and creators</p>
+            </div>
+            <div class="customers-grid" id="customersGrid"></div>
+        </div>
+    </section>
+
+    <!-- services collapsible -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>Our Services</h2>
+                <p>click on any block to expand details</p>
+            </div>
+            <div class="services-grid" id="servicesGrid"></div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="footer-logo-img">
+                            <img src="https://lh3.googleusercontent.com/a/ACg8ocLItwbMZluln3EFD-mY6CZVlks_Bv6UoSs-kgq12KUD-EUHSq3y=s360-c-no" alt="logo">
+                        </div>
+                        <div class="footer-logo-text">
+                            <h3>Saransh Multimedia</h3>
+                            <p>& Publication</p>
+                        </div>
+                    </div>
+                    <div class="contact-item"><i class="fas fa-phone-alt"></i> +91 79922 72251</div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i> saranshmultimedia@gmail.com</div>
+                    <div class="contact-item"><i class="fas fa-map-pin"></i> Patna, Bihar, India</div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick</h3>
+                    <ul id="footerLinks"></ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul id="footerServices"></ul>
+                </div>
+            </div>
+            <div class="copyright" id="copyright"></div>
+        </div>
+    </footer>
+
+    <!-- floating contact + back to top -->
+    <a href="https://www.saranshmultimedia.co.in/contact" target="_blank" class="floating-contact"><i class="fas fa-comment-dots"></i></a>
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+    <script>
+        (function() {
+            // ---------- DATA ----------
+            const customers = [
+                { name: "Vishwa Janchetna Trust Bharat", type: "NGO", review: "Exceptional dedication and quality. They brought our annual report to life with beautiful design and timely delivery.", rating: 5, img: "https://drive.google.com/thumbnail?id=1YmoRCWGe7xdBFKoxvMDUa0YJdeTcLHlV&sz=w800" },
+                { name: "KRATOS Consultancy, Patna", type: "Business", review: "Our website now stands out among competitors. Creative, responsive and professional.", rating: 4.5, img: "https://drive.google.com/thumbnail?id=1DVEeDdvFRRc9FKrm9Z8RmhfLN5QlUDws&sz=w800" }
+            ];
+
+            const services = [
+                { title: "E-Book Composition", desc: "Beautifully formatted e-books for Kindle, Apple Books, and more. We handle layout, fonts, and covers.", img: "https://images.unsplash.com/photo-1544716278-e513176f20b5?w=600&auto=format" },
+                { title: "Certificate & Logo Making", desc: "Custom logos and professional certificates that reflect your brand’s identity.", img: "https://images.unsplash.com/photo-1634942537034-2531766767d1?w=600&auto=format" },
+                { title: "Content Writing", desc: "SEO-friendly blogs, articles, and creative copy that engages your audience.", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600&auto=format" },
+                { title: "Designing", desc: "Brochures, social media graphics, and print design — all crafted with modern aesthetics.", img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&auto=format" },
+                { title: "Web Development", desc: "Responsive, fast, and secure websites tailored to your needs.", img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format" },
+                { title: "Editing & Publishing", desc: "End-to-end editing and publishing support for books, journals, and magazines.", img: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&auto=format" }
+            ];
+
+            const navItems = [
+                { text: "Home", href: "#home" },
+                { text: "About", href: "#about" },
+                { text: "Services", href: "#services" },
+                { text: "Customers", href: "#customers" }
+            ];
+
+            // ---------- RENDER ----------
+            function renderCustomers() {
+                const grid = document.getElementById('customersGrid');
+                if (!grid) return;
+                grid.innerHTML = customers.map(c => {
+                    const stars = [];
+                    for (let i=0; i<5; i++) {
+                        if (i < Math.floor(c.rating)) stars.push('<i class="fas fa-star"></i>');
+                        else if (i === Math.floor(c.rating) && c.rating % 1 !== 0) stars.push('<i class="fas fa-star-half-alt"></i>');
+                        else stars.push('<i class="far fa-star"></i>');
+                    }
+                    return `
+                        <div class="customer-card fade-up">
+                            <div class="customer-img"><img src="${c.img}" alt="${c.name}"></div>
+                            <div class="customer-info">
+                                <h3>${c.name}</h3>
+                                <div class="customer-type">${c.type}</div>
+                                <div class="review">“${c.review}”</div>
+                                <div class="stars">${stars.join('')} <span style="margin-left:8px;">${c.rating}</span></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function renderServices() {
+                const grid = document.getElementById('servicesGrid');
+                if (!grid) return;
+                grid.innerHTML = services.map((s, idx) => `
+                    <div class="service-card fade-up" data-index="${idx}">
+                        <div class="service-header">
+                            <h3>${s.title}</h3>
+                            <div class="service-icon"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+                        <div class="service-img"><img src="${s.img}" alt="${s.title}"></div>
+                        <div class="service-content"><p>${s.desc}</p></div>
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.service-card').forEach(card => {
+                    const header = card.querySelector('.service-header');
+                    header.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const isActive = card.classList.contains('active');
+                        document.querySelectorAll('.service-card').forEach(c => c.classList.remove('active'));
+                        if (!isActive) card.classList.add('active');
+                    });
+                });
+            }
+
+            function renderFooter() {
+                const links = document.getElementById('footerLinks');
+                const servicesFoot = document.getElementById('footerServices');
+                if (links) {
+                    links.innerHTML = navItems.map(i => `<li><a href="${i.href}">${i.text}</a></li>`).join('');
+                }
+                if (servicesFoot) {
+                    servicesFoot.innerHTML = services.slice(0,5).map(s => `<li><a href="#services">${s.title}</a></li>`).join('');
+                }
+                const copyright = document.getElementById('copyright');
+                if (copyright) {
+                    copyright.innerHTML = `© ${new Date().getFullYear()} Saransh Multimedia & Publication · Since 2020 · Project Director: Vishwa Janchetna Trust Bharat`;
+                }
+            }
+
+            // Intersection observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) e.target.classList.add('visible');
+                });
+            }, { threshold: 0.2 });
+
+            function observeFade() {
+                document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+            }
+
+            // Back to top
+            const backBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) backBtn.classList.add('visible');
+                else backBtn.classList.remove('visible');
+            });
+            backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // init
+            renderCustomers();
+            renderServices();
+            renderFooter();
+            observeFade();
+
+            // re-observe after dynamic render
+            setTimeout(observeFade, 600);
+        })();
+    </script>
+</body>
+</html>
